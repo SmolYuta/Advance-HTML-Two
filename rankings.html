@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rankings | Cybertron Archives</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="cyber-bg"></div>
+<div class="scanlines"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html">⚙ CYBERTRON ARCHIVES</a>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="battle.html">⚔ Battle</a>
+    <a href="compare.html">⚖ Compare</a>
+    <a href="quiz.html">🧠 Quiz</a>
+    <a href="favorites.html">⭐ Favorites</a>
+    <a href="collection.html">🧩 Collection</a>
+    <a href="rankings.html">🏆 Rankings</a>
+    <a href="timeline.html">📜 Timeline</a>
+    <a href="factions.html">🌐 Factions</a>
+    <a href="lore.html">🌌 Lore</a>
+  </nav>
+
+  <button id="takeoverBtn" class="takeover-btn" onclick="toggleTakeover()">☠ Takeover</button>
+</header>
+
+<main class="page-content">
+  <div class="section-title">
+    <h1>🏆 Rankings</h1>
+    <p>Sort Cybertronians by strength, speed, intelligence, endurance and takeover-adjusted score.</p>
+  </div>
+
+  <section class="ranking-tabs">
+    <button onclick="showRanking('overall')">🌟 Overall</button>
+    <button onclick="showRanking('power')">💥 Strongest</button>
+    <button onclick="showRanking('speed')">⚡ Fastest</button>
+    <button onclick="showRanking('intelligence')">🧠 Smartest</button>
+    <button onclick="showRanking('endurance')">🛡 Toughest</button>
+  </section>
+
+  <h2 id="rankingTitle" class="subhead">Overall Ranking</h2>
+  <section id="rankingList" class="cards"></section>
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

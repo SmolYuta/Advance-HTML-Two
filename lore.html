@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lore Mode | Cybertron Archives</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="cyber-bg"></div>
+<div class="scanlines"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html">⚙ CYBERTRON ARCHIVES</a>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="battle.html">⚔ Battle</a>
+    <a href="compare.html">⚖ Compare</a>
+    <a href="quiz.html">🧠 Quiz</a>
+    <a href="favorites.html">⭐ Favorites</a>
+    <a href="collection.html">🧩 Collection</a>
+    <a href="rankings.html">🏆 Rankings</a>
+    <a href="timeline.html">📜 Timeline</a>
+    <a href="factions.html">🌐 Factions</a>
+    <a href="lore.html">🌌 Lore</a>
+  </nav>
+
+  <button id="takeoverBtn" class="takeover-btn" onclick="toggleTakeover()">☠ Takeover</button>
+</header>
+
+<main class="lore-layout">
+
+  <section class="lore-header">
+    <h1>🌌 Lore Mode</h1>
+    <p>Explore Cybertron’s history like a cinematic timeline.</p>
+  </section>
+
+  <section class="lore-grid">
+
+    <div class="lore-main">
+      <section id="loreBox" class="lore-box"></section>
+
+      <div class="lore-controls">
+        <button onclick="previousLore()">← Previous</button>
+        <button onclick="nextLore()">Next →</button>
+      </div>
+    </div>
+
+    <aside class="lore-side">
+      <h2>📊 Timeline Progress</h2>
+
+      <div class="progress-bar">
+        <div id="loreProgress"></div>
+      </div>
+
+      <h3>🧠 Lore Tip</h3>
+      <p id="loreTip">Autobots = freedom. Decepticons = power.</p>
+    </aside>
+
+  </section>
+
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

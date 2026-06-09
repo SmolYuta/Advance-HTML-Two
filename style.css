@@ -1,0 +1,331 @@
+:root {
+  --cyan: #00eaff;
+  --blue: #0066ff;
+  --orange: #ff7a00;
+  --red: #ff1e1e;
+  --dark: #02060d;
+  --panel: rgba(3, 12, 24, 0.88);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #eefaff;
+  min-height: 100vh;
+  background:
+    linear-gradient(120deg, rgba(0, 234, 255, 0.12), transparent 30%),
+    linear-gradient(240deg, rgba(255, 122, 0, 0.13), transparent 35%),
+    linear-gradient(135deg, #02060d, #071525, #0b0f16);
+  background-attachment: fixed;
+}
+
+/* metal grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(0,234,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,234,255,0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  z-index: -1;
+}
+
+/* top bar */
+header, nav {
+  background: rgba(1, 6, 14, 0.95);
+  border-bottom: 2px solid var(--cyan);
+  box-shadow: 0 0 25px rgba(0, 234, 255, 0.35);
+}
+
+nav a, header a {
+  color: #eefaff;
+  text-decoration: none;
+  font-weight: 900;
+  margin: 0 12px;
+}
+
+nav a:hover, header a:hover {
+  color: var(--orange);
+}
+
+/* hero */
+.hero {
+  text-align: center;
+  padding: 80px 20px 90px;
+  border-bottom: 1px solid rgba(0,234,255,0.25);
+}
+
+.hero h1 {
+  font-size: 64px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px var(--cyan),
+    0 0 22px rgba(0,102,255,0.8);
+}
+
+.hero p {
+  color: #cfefff;
+  font-size: 18px;
+}
+
+/* buttons */
+button {
+  background: linear-gradient(135deg, #061429, #0b223b);
+  color: white;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: inset 0 0 12px rgba(0,234,255,0.18);
+}
+
+button:hover {
+  color: #02060d;
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+/* layout */
+.main-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  padding: 35px 8%;
+}
+
+/* panels */
+.sidebar,
+.database-controls,
+.glass-panel,
+.card,
+.compare-card,
+.battle-fighter,
+.faction-card {
+  background: var(--panel);
+  border: 1px solid rgba(0,234,255,0.35);
+  box-shadow:
+    0 0 20px rgba(0,0,0,0.9),
+    inset 0 0 22px rgba(0,234,255,0.06);
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+
+/* sidebar */
+.sidebar,
+.database-controls {
+  padding: 18px;
+}
+
+.sidebar h2,
+.database-controls h2,
+section h2 {
+  color: var(--orange);
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255,122,0,0.6);
+}
+
+/* inputs */
+input, select {
+  width: 100%;
+  background: #02060d;
+  color: white;
+  border: 1px solid rgba(0,234,255,0.55);
+  padding: 10px;
+  margin: 8px 0 16px;
+  border-radius: 6px;
+}
+
+/* cards grid */
+#cards,
+.card-grid,
+.compare-grid,
+#favoritesList,
+#rankingList,
+#discoveredList,
+#undiscoveredList,
+#factionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+/* cards */
+.card {
+  position: relative;
+  padding: 12px;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-7px) scale(1.02);
+  border-color: var(--orange);
+  box-shadow:
+    0 0 26px rgba(255,122,0,0.45),
+    inset 0 0 20px rgba(0,234,255,0.08);
+}
+
+.card a {
+  text-decoration: none;
+  color: white;
+}
+
+.card h3 {
+  color: var(--cyan);
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.card p {
+  color: #e8f7ff;
+}
+
+/* image fix */
+.card img,
+.compare-card img,
+.battle-fighter img,
+.wiki-infobox img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background: #eefaff;
+  border: 2px solid rgba(0,234,255,0.4);
+  display: block;
+}
+
+/* favorite */
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  z-index: 5;
+}
+
+/* badges */
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.Autobot {
+  background: var(--blue);
+}
+
+.Decepticon {
+  background: #5b00ff;
+}
+
+.Other {
+  background: #555;
+}
+
+/* battle */
+.vs {
+  font-size: 46px;
+  color: var(--orange);
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 0 15px var(--orange);
+}
+
+.hp-bar {
+  height: 15px;
+  background: #111;
+  border: 1px solid var(--cyan);
+}
+
+.hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--red));
+}
+
+/* takeover mode */
+body.takeover {
+  background:
+    radial-gradient(circle at center, rgba(255,0,0,0.22), transparent 35%),
+    linear-gradient(135deg, #050000, #120000, #000) !important;
+}
+
+body.takeover::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,0,0,0.08) 0px,
+      rgba(255,0,0,0.08) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  animation: warGlitch 0.12s infinite;
+  z-index: 9999;
+}
+
+body.takeover .card,
+body.takeover .sidebar,
+body.takeover .database-controls {
+  border-color: var(--red);
+  box-shadow: 0 0 25px rgba(255,0,0,0.5);
+}
+
+body.takeover h1,
+body.takeover h2,
+body.takeover h3 {
+  color: var(--red);
+  text-shadow: 0 0 14px var(--red);
+}
+
+@keyframes warGlitch {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(4px); }
+  50% { transform: translateX(-4px); }
+  75% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+}
+
+.card img,
+.wiki-infobox img,
+.battle-fighter img,
+.compare-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background: #eefaff;
+}
+

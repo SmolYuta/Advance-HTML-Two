@@ -1,0 +1,4 @@
+renderCards()
+renderFavorites()
+renderCollection()
+updateSmallStats()

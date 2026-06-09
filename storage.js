@@ -1,0 +1,4 @@
+getFavs()
+saveFavs()
+getDiscovered()
+saveDiscovered()
